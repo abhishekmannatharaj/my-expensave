@@ -2,9 +2,9 @@ services:
   - type: web
     name: expensave-app
     env: docker
-    repo: https://github.com/abhishekmannatharaj/my-expensave
     plan: free
     region: singapore
+    dockerfilePath: ./Dockerfile
     dockerBuildTarget: application
     dockerBuildArgs:
       - APP_ENV=prod
@@ -19,26 +19,19 @@ services:
         value: en
       - key: REGISTRATION_DISABLED
         value: "no"
-      - key: DB_HOST
-        fromDatabase:
-          name: expensave-db
-          property: host
-      - key: DB_DATABASE
-        fromDatabase:
-          name: expensave-db
-          property: database
-      - key: DB_USERNAME
-        fromDatabase:
-          name: expensave-db
-          property: user
-      - key: DB_PASSWORD
-        fromDatabase:
-          name: expensave-db
-          property: password
-
-databases:
-  - name: expensave-db
-    databaseName: expensave
-    user: expensave_user
-    plan: free
-    region: singapore
+      - key: API_URL
+        value: /api
+      - key: FRONTEND_URL
+        value: https://expensave-app.onrender.com
+      - key: DATABASE_HOST
+        sync: false
+      - key: DATABASE_PORT
+        value: "3306"
+      - key: DATABASE_NAME
+        value: expensave
+      - key: DATABASE_USER
+        value: expensave
+      - key: DATABASE_PASS
+        sync: false
+      - key: DATABASE_SERVER_VERSION
+        value: mariadb-11.0.0
