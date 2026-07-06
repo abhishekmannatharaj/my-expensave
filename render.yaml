@@ -1,0 +1,37 @@
+services:
+  - type: web
+    name: expensave-app
+    env: docker
+    repo: https://github.com/abhishekmannatharaj/my-expensave
+    plan: free
+    region: singapore
+    envVars:
+      - key: TZ
+        value: Asia/Kolkata
+      - key: LOCALE
+        value: en
+      - key: REGISTRATION_DISABLED
+        value: "no"
+      - key: DB_HOST
+        fromDatabase:
+          name: expensave-db
+          property: host
+      - key: DB_DATABASE
+        fromDatabase:
+          name: expensave-db
+          property: database
+      - key: DB_USERNAME
+        fromDatabase:
+          name: expensave-db
+          property: user
+      - key: DB_PASSWORD
+        fromDatabase:
+          name: expensave-db
+          property: password
+
+databases:
+  - name: expensave-db
+    databaseName: expensave
+    user: expensave_user
+    plan: free
+    region: singapore
