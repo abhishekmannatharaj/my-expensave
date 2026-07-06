@@ -5,7 +5,10 @@ services:
     repo: https://github.com/abhishekmannatharaj/my-expensave
     plan: free
     region: singapore
+    dockerBuildTarget: application # <-- This tells Render to build the production version
     envVars:
+      - key: PORT
+        value: "18000" # <-- This tells Render which port to listen to
       - key: TZ
         value: Asia/Kolkata
       - key: LOCALE
